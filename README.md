@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/logo-on-dark.svg" />
-    <img src="public/logo.svg" alt="Purser" width="92" />
-  </picture>
+  <img src="public/logo.svg" alt="Purser" width="92" />
 </p>
 
 <h1 align="center">Purser</h1>
