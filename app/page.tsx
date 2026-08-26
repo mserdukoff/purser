@@ -1,69 +1,76 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ExploreList, QueuePreview } from "@/components/marketing/product-visuals";
+import { MarketingShell } from "@/components/marketing/shell";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <MarketingShell>
+      <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p className="text-sm text-muted-foreground">Every merge, logged.</p>
+          <h1 className="mt-3 text-4xl font-medium tracking-tight text-balance sm:text-[2.75rem] sm:leading-[1.15]">
+            Automated Slack and in-app release updates for GitHub.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">
+            User notes for customers. Technical notes for developers. Read-only GitHub access.
+            Competitors host a page. Purser puts the update in Slack and in the product.
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/dashboard"
+              className={cn(buttonVariants({ size: "lg" }))}
+            >
+              Open the app
+            </Link>
+            <Link href="/setup" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
+              Use your own repos
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <QueuePreview />
+      </div>
+
+      <section className="mt-24">
+        <h2 className="text-lg font-medium">From merge to Slack</h2>
+        <ol className="mt-6 max-w-xl space-y-5 text-sm leading-6">
+          <li>
+            <span className="font-medium">Merge.</span>{" "}
+            <span className="text-muted-foreground">
+              The GitHub App hears a pull request land. Contents, pull requests, and metadata are
+              read-only. Purser never writes to the repo.
+            </span>
+          </li>
+          <li>
+            <span className="font-medium">Filter.</span>{" "}
+            <span className="text-muted-foreground">
+              Deps, CI, and formatting diffs are dropped before any model call. Diffs are not stored.
+            </span>
+          </li>
+          <li>
+            <span className="font-medium">Draft.</span>{" "}
+            <span className="text-muted-foreground">
+              One call writes a user note and a technical note. Breaking changes wait for review.
+            </span>
+          </li>
+          <li>
+            <span className="font-medium">Push.</span>{" "}
+            <span className="text-muted-foreground">
+              Approve once. Slack gets the user note. The in-app launcher lights up. A public page
+              and RSS still exist if you want them.
+            </span>
+          </li>
+        </ol>
+        <Link href="/how-it-works" className="mt-6 inline-block text-sm underline">
+          Full walkthrough
+        </Link>
+      </section>
+
+      <section className="mt-24">
+        <h2 className="mb-6 text-lg font-medium">Look around</h2>
+        <ExploreList />
+      </section>
+    </MarketingShell>
   );
 }
